@@ -1,0 +1,84 @@
+# Kimi K2 Enhancement Pipeline Configuration
+# Implements iterative refinement methodology for tool call enhancement
+
+# Pipeline Settings
+pipeline:
+  batch_size: 2                    # Items processed in parallel
+  max_items: null                  # Limit for testing (null = all items)
+  output_dir: "data/enhanced"      # Output directory
+  save_intermediate: true          # Save intermediate results
+  
+# Kimi K2 Refiner Configuration  
+refiner:
+  # Quality thresholds
+  min_quality_threshold: 7.5       # Minimum acceptable quality score
+  improvement_threshold: 1.0       # Minimum improvement per iteration
+  max_iterations: 3                # Maximum refinement cycles
+  
+  # Model parameters
+  temperature: 0.2                 # Low temperature for consistency
+  max_tokens: 3000                 # Token limit for responses
+  critique_temperature: 0.1        # Even lower for critique/assessment
+  
+  # Quality assessment dimensions
+  quality_dimensions:
+    - reasoning_depth              # Depth of thinking process
+    - tool_usage_accuracy         # Correct tool selection and usage
+    - parameter_validation        # Proper parameter handling
+    - error_handling             # Robustness and edge case handling
+    - response_completeness      # Full coverage of the question
+    - logical_coherence          # Clear and consistent reasoning
+
+# Prompt Engineering
+prompts:
+  # Enhancement strategies
+  use_few_shot_examples: true      # Include examples in prompts
+  use_system_prompts: true         # Use detailed system prompts
+  emphasize_self_critique: true    # Focus on self-improvement
+  
+  # Prompt parameters
+  max_prompt_length: 4000         # Maximum prompt token length
+  include_tool_examples: true     # Include tool usage examples
+  
+# Quality Control
+quality_control:
+  # Assessment parameters
+  assessment_temperature: 0.0     # Deterministic quality assessment
+  require_json_format: true       # Structured quality scores
+  validate_improvements: true     # Verify each iteration improves quality
+  
+  # Thresholds
+  excellent_threshold: 9.0        # Score for excellent quality
+  good_threshold: 7.5            # Score for good quality
+  acceptable_threshold: 6.0      # Score for acceptable quality
+
+# Output Configuration
+output:
+  format: "jsonl"                 # Output format
+  include_metadata: true          # Include refinement metadata
+  save_reports: true             # Generate detailed reports
+  create_summaries: true         # Create human-readable summaries
+  
+  # File naming
+  enhanced_suffix: "_kimi_k2_enhanced"
+  report_suffix: "_report"
+  summary_suffix: "_summary"
+
+# API and Performance
+api:
+  rate_limit_delay: 30           # Delay between batches (seconds)
+  max_retries: 3                 # Retry failed requests
+  timeout: 60                    # Request timeout (seconds)
+  
+# Logging
+logging:
+  level: "INFO"                  # Log level
+  file: "logs/kimi_k2_pipeline.log"
+  console_output: true           # Also log to console
+  detailed_timing: true          # Include timing information
+
+# Demo Configuration
+demo:
+  sample_size: 5                 # Items for demo
+  max_iterations: 2              # Limit iterations for speed
+  batch_size: 2                  # Small batches for demo

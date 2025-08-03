@@ -1,0 +1,64 @@
+# 模型提供商配置
+# 支持多种 AI 服务商，选择您喜欢的即可
+
+# 当前使用的提供商（可选择以下任意一个）
+current_provider: "zhipu"  # 使用智谱GLM-4-flash
+
+providers:
+  # 月之暗面 Kimi (推荐 - 原生 Kimi 技术) - 已确认可用
+  moonshot:
+    base_url: "https://api.moonshot.cn/v1"
+    model: "moonshot-v1-8k"
+    api_key_env: "MOONSHOT_API_KEY"
+    description: "月之暗面 Kimi API - 原生支持"
+    pricing: "相对便宜"
+    
+  # Groq (超快推理) - 免费推荐 - 需要API密钥
+  groq:
+    base_url: "https://api.groq.com/openai/v1"
+    model: "llama-3.1-8b-instant"
+    api_key_env: "GROQ_API_KEY"
+    description: "Groq 超快推理"
+    pricing: "免费额度大"
+    
+  # 阿里云通义千问
+  qwen:
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model: "qwen-plus"
+    api_key_env: "DASHSCOPE_API_KEY"
+    description: "阿里云通义千问"
+    pricing: "便宜"
+    
+  # 智谱 GLM
+  zhipu:
+    base_url: "https://open.bigmodel.cn/api/paas/v4"
+    model: "glm-4-flash"
+    api_key_env: "ZHIPU_API_KEY"
+    description: "智谱 GLM 模型"
+    pricing: "便宜"
+    
+  # OpenAI (官方)
+  openai:
+    base_url: "https://api.openai.com/v1"
+    model: "gpt-4o-mini"
+    api_key_env: "OPENAI_API_KEY"
+    description: "OpenAI 官方 API"
+    pricing: "中等价格"
+    
+  # 本地 Ollama (完全免费) - 当前不可用
+  ollama:
+    base_url: "http://localhost:11434/v1"
+    model: "qwen2.5:7b"
+    api_key_env: "OLLAMA_API_KEY"  # 可选，本地不需要
+    description: "本地 Ollama 服务"
+    pricing: "完全免费"
+    local: true
+
+# 获取 API Key 的方法
+api_key_guides:
+  groq: "https://groq.com/ - 免费注册，额度很大"
+  moonshot: "https://platform.moonshot.cn/ - 注册并获取 API Key"
+  qwen: "https://dashscope.aliyun.com/ - 阿里云账号即可"
+  zhipu: "https://bigmodel.cn/ - 智谱AI官网注册"
+  openai: "https://platform.openai.com/ - 需要海外信用卡"
+  ollama: "本地安装：curl -fsSL https://ollama.ai/install.sh | sh"
